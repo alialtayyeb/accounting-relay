@@ -7,7 +7,7 @@ const SECRET = process.env.RELAY_SECRET;      // نفس قيمة RELAY_SECRET ف
 
 export default async function handler(req) {
   const path = new URL(req.url).searchParams.get('path') || '';
-  if (req.method !== 'POST' || !/^(sync|presence)$/.test(path) || !TARGET || !SECRET) {
+  if (req.method !== 'POST' || !/^(sync|presence|crash)$/.test(path) || !TARGET || !SECRET) {
     return new Response('not found', { status: 404 });
   }
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim();
